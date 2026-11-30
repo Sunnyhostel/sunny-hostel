@@ -3,20 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sunny Hostel — солнечный хостел для путешественников</title>
-<meta name="description" content="Sunny Hostel — уютный и светлый хостел: чистые комнаты, быстрый Wi‑Fi, общая кухня и тёплая атмосфера. Забронируйте место онлайн.">
-<meta property="og:title" content="Sunny Hostel — солнечный хостел">
-<meta property="og:description" content="Чистые комнаты, быстрый Wi‑Fi, общая кухня и тёплая атмосфера.">
+<title>Sunny Hostel Osh — хостел в Оше, Кыргызстан | Hostel in Osh, Kyrgyzstan</title>
+<meta name="description" content="Sunny Hostel — хостел в Оше, ул. Чкалова 48. Номера от 2000 сом, койко-место 800 сом. Бесплатный Wi‑Fi и парковка, трансфер из аэропорта, туры, аренда горного снаряжения. Hostel in Osh, Kyrgyzstan.">
+<meta property="og:title" content="Sunny Hostel Osh — хостел в Оше, Кыргызстан">
+<meta property="og:description" content="Номера от 2000 сом, койко-место 800 сом. Wi‑Fi, парковка, трансфер, туры, аренда снаряжения.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="img/room-triple.jpg">
 <meta name="theme-color" content="#FFB627">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='26' fill='%23FFB627'/%3E%3Cg stroke='%23FFB627' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M50 6v10M50 84v10M6 50h10M84 50h10M19 19l7 7M74 74l7 7M19 81l7-7M74 26l7-7'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Hostel",
+  "name": "Sunny Hostel",
+  "telephone": "+996509171170",
+  "email": "sunnyhostel.osh@gmail.com",
+  "priceRange": "800–2500 KGS",
+  "checkinTime": "14:00",
+  "checkoutTime": "12:00",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "ул. Чкалова 48",
+    "addressLocality": "Ош",
+    "addressCountry": "KG"
+  }
+}
+</script>
 <style>
 :root {
   --sun: #FFB627;
-  --sun-deep: #F28C0F;
+  --sun-deep: #D97706;
   --coral: #FF6B4A;
   --ink: #2A1D0E;
   --ink-soft: #6B5A45;
@@ -32,19 +51,14 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body {
-  margin: 0;
-  font-family: var(--body);
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--ink);
-  background: var(--cream);
-  -webkit-font-smoothing: antialiased;
+  margin: 0; font-family: var(--body); font-size: 17px; line-height: 1.6;
+  color: var(--ink); background: var(--cream); -webkit-font-smoothing: antialiased;
 }
 img, svg { max-width: 100%; display: block; }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; letter-spacing: -.01em; }
 h2 { font-size: clamp(1.6rem, 4vw, 2.5rem); }
-h3 { font-size: 1.05rem; }
+h3 { font-size: 1.02rem; }
 p { margin: 0; }
 .wrap { width: min(1140px, 100% - 32px); margin-inline: auto; }
 section { padding: clamp(56px, 9vw, 104px) 0; }
@@ -55,7 +69,6 @@ section { padding: clamp(56px, 9vw, 104px) 0; }
 .lead { color: var(--ink-soft); max-width: 60ch; margin-top: 14px; }
 .section-head { margin-bottom: clamp(28px, 5vw, 48px); }
 
-/* Buttons */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 14px 26px; border-radius: 999px; border: 2px solid transparent;
@@ -63,7 +76,7 @@ section { padding: clamp(56px, 9vw, 104px) 0; }
   transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
 }
 .btn:hover { transform: translateY(-2px); }
-.btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+.btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
   outline: 3px solid var(--coral); outline-offset: 3px;
 }
 .btn-primary { background: var(--ink); color: #fff; box-shadow: 0 8px 20px rgba(42, 29, 14, .25); }
@@ -73,19 +86,23 @@ section { padding: clamp(56px, 9vw, 104px) 0; }
 /* Header */
 header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(255, 248, 234, .88); backdrop-filter: blur(12px);
+  background: rgba(255, 248, 234, .9); backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
-.nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
-.logo { display: flex; align-items: center; gap: 10px; font: 700 1.05rem var(--display); text-decoration: none; }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+.logo { display: flex; align-items: center; gap: 10px; font: 700 1.05rem var(--display); text-decoration: none; white-space: nowrap; }
 .logo svg { width: 34px; height: 34px; }
-.nav-links { display: flex; align-items: center; gap: 26px; list-style: none; margin: 0; padding: 0; }
-.nav-links a { text-decoration: none; font-weight: 600; font-size: .95rem; }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+.nav-links { display: flex; align-items: center; gap: 22px; list-style: none; margin: 0; padding: 0; }
+.nav-links a { text-decoration: none; font-weight: 600; font-size: .93rem; }
 .nav-links a:not(.btn):hover { color: var(--sun-deep); }
 .nav-links .btn { padding: 10px 20px; font-size: .92rem; }
-.burger {
-  display: none; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; padding: 10px;
+.lang { display: flex; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
+.lang button {
+  border: 0; background: transparent; font: 700 .8rem var(--body); padding: 7px 11px; cursor: pointer; color: var(--ink);
 }
+.lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.burger { display: none; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; padding: 10px; }
 .burger span { display: block; height: 2.5px; background: var(--ink); border-radius: 2px; margin: 5px 0; transition: .2s; }
 .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
 .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
@@ -93,67 +110,67 @@ header {
 
 /* Hero */
 .hero {
-  position: relative; overflow: hidden;
-  background: linear-gradient(180deg, #FFE08A 0%, #FFD071 38%, var(--cream) 100%);
-  padding: clamp(48px, 8vw, 96px) 0 0;
+  background: linear-gradient(180deg, #FFE08A 0%, #FFD071 45%, var(--cream) 100%);
+  padding: clamp(40px, 7vw, 88px) 0 clamp(40px, 6vw, 72px);
 }
-.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 32px; align-items: center; }
-.hero h1 { font-size: clamp(2.1rem, 6.2vw, 4.2rem); }
-.hero h1 em { font-style: normal; color: var(--coral); }
-.hero p.lead { font-size: 1.12rem; color: #5A4428; }
-.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; padding: 0; list-style: none; }
+.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.hero h1 { font-size: clamp(2rem, 5.6vw, 3.8rem); }
+.hero h1 em { font-style: normal; color: #D9401F; }
+.hero p.lead { font-size: 1.1rem; color: #5A4428; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; padding: 0; list-style: none; }
 .hero-tags li {
-  background: rgba(255, 255, 255, .7); border: 1px solid rgba(42, 29, 14, .1);
+  background: rgba(255, 255, 255, .75); border: 1px solid rgba(42, 29, 14, .1);
   padding: 7px 14px; border-radius: 999px; font-size: .88rem; font-weight: 600;
 }
-.hero-art { position: relative; min-height: 340px; }
-.hero-art svg { width: 100%; height: auto; }
-.sun-rays { transform-origin: 300px 190px; animation: spin 60s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-  .sun-rays { animation: none; }
-  html { scroll-behavior: auto; }
+.hero-photo { position: relative; }
+.hero-photo::before {
+  content: ""; position: absolute; width: 46%; aspect-ratio: 1; right: -4%; top: -9%;
+  border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 18px rgba(255, 182, 39, .3);
 }
+.hero-photo img {
+  position: relative; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: 28px; box-shadow: 0 24px 50px rgba(120, 70, 0, .3); border: 6px solid #fff;
+}
+.hero-price {
+  position: absolute; left: -10px; bottom: -18px; background: var(--ink); color: #fff;
+  padding: 12px 20px; border-radius: 18px; font-weight: 700; line-height: 1.25; box-shadow: var(--shadow);
+}
+.hero-price small { display: block; font-weight: 500; font-size: .78rem; opacity: .75; }
 
-/* Features */
+/* Cards */
 .grid { display: grid; gap: 20px; }
-.features { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .card {
   background: var(--card); border-radius: var(--radius); padding: 28px;
   border: 1px solid var(--line); box-shadow: var(--shadow);
 }
+.card p { color: var(--ink-soft); margin-top: 8px; font-size: .97rem; }
 .icon {
   width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
   background: var(--sand); margin-bottom: 18px;
 }
 .icon svg { width: 26px; height: 26px; stroke: var(--sun-deep); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.card p { color: var(--ink-soft); margin-top: 8px; font-size: .97rem; }
 
 /* Rooms */
 #rooms { background: var(--sand); }
-.rooms { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.rooms { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
 .room { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
-.room-art { height: 170px; position: relative; }
-.room-art svg { width: 100%; height: 100%; }
-.room-body { padding: 24px 26px 28px; display: flex; flex-direction: column; flex: 1; }
-.room ul { list-style: none; padding: 0; margin: 14px 0 22px; color: var(--ink-soft); font-size: .95rem; }
-.room li { padding-left: 26px; position: relative; margin: 6px 0; }
+.room img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.room-body { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+.room ul { list-style: none; padding: 0; margin: 12px 0 20px; color: var(--ink-soft); font-size: .93rem; }
+.room li { padding-left: 24px; position: relative; margin: 5px 0; }
 .room li::before {
   content: ""; position: absolute; left: 0; top: .45em; width: 14px; height: 8px;
   border-left: 2.5px solid var(--sun-deep); border-bottom: 2.5px solid var(--sun-deep);
   transform: rotate(-45deg) scale(.8);
 }
-.room-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.price { font-weight: 700; }
-.price small { display: block; font-weight: 500; color: var(--ink-soft); font-size: .8rem; }
-.badge {
-  position: absolute; top: 14px; left: 14px; background: var(--ink); color: #fff;
-  font-size: .75rem; font-weight: 700; padding: 5px 12px; border-radius: 999px;
-}
+.room-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.price { font: 700 1.25rem var(--display); white-space: nowrap; }
+.price small { display: block; font: 500 .78rem var(--body); color: var(--ink-soft); }
+.room .btn { padding: 11px 20px; font-size: .92rem; }
 
 /* Amenities */
-.amenities { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0; }
+.amenities { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0; }
 .amenities li {
   display: flex; align-items: center; gap: 12px; background: var(--card);
   border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; font-weight: 600; font-size: .95rem;
@@ -163,35 +180,48 @@ header {
   box-shadow: 0 0 0 5px rgba(255, 182, 39, .25);
 }
 
+/* Services */
+#services { background: var(--sand); }
+.services { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.tag {
+  display: inline-block; margin-top: 16px; background: var(--ink); color: #fff;
+  font-weight: 700; font-size: .85rem; padding: 6px 14px; border-radius: 999px;
+}
+
 /* Booking */
 #booking { background: var(--ink); color: #fff; }
 #booking .eyebrow { color: var(--sun); }
 #booking .lead { color: rgba(255, 255, 255, .72); }
 .booking-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
 .contact-list { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 16px; }
-.contact-list span { display: block; font-size: .8rem; color: rgba(255, 255, 255, .55); text-transform: uppercase; letter-spacing: .1em; }
-.contact-list a, .contact-list b { font-weight: 700; font-size: 1.08rem; text-decoration: none; }
+.contact-list span { display: block; font-size: .8rem; color: rgba(255, 255, 255, .6); text-transform: uppercase; letter-spacing: .1em; }
+.contact-list a, .contact-list b { font-weight: 700; font-size: 1.08rem; text-decoration: none; overflow-wrap: anywhere; }
 .contact-list a:hover { color: var(--sun); }
 form { background: #fff; color: var(--ink); border-radius: var(--radius); padding: clamp(22px, 4vw, 34px); display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
-.field { display: grid; gap: 6px; }
+.field { display: grid; gap: 6px; min-width: 0; }
 .field.full { grid-column: 1 / -1; }
 label { font-weight: 700; font-size: .86rem; }
 input, select {
   width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 12px;
-  border: 1.5px solid rgba(42, 29, 14, .22); background: #fff; color: var(--ink); font: 500 1rem var(--body);
+  border: 1.5px solid rgba(42, 29, 14, .3); background: #fff; color: var(--ink); font: 500 1rem var(--body);
 }
 form .btn { grid-column: 1 / -1; width: 100%; }
 .form-note { grid-column: 1 / -1; font-size: .84rem; color: var(--ink-soft); text-align: center; }
 .form-msg { grid-column: 1 / -1; font-weight: 700; color: #B3261E; font-size: .92rem; }
 .form-msg:empty { display: none; }
 
+/* Location */
+.loc-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(24px, 4vw, 48px); align-items: center; }
+.map { width: 100%; height: 380px; border: 0; border-radius: var(--radius); box-shadow: var(--shadow); background: var(--sand); }
+.loc-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.loc-links .btn { padding: 11px 20px; font-size: .92rem; }
+address { font-style: normal; font-weight: 700; font-size: 1.15rem; margin-top: 18px; }
+
 /* FAQ */
+#faq { padding-top: 0; }
 .faq { max-width: 800px; }
 details { border-bottom: 1px solid var(--line); }
-summary {
-  cursor: pointer; list-style: none; padding: 20px 40px 20px 0; position: relative;
-  font-weight: 700; font-size: 1.05rem;
-}
+summary { cursor: pointer; list-style: none; padding: 20px 40px 20px 0; position: relative; font-weight: 700; font-size: 1.05rem; }
 summary::-webkit-details-marker { display: none; }
 summary::after {
   content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
@@ -200,12 +230,11 @@ summary::after {
 details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
 details p { padding: 0 0 22px; color: var(--ink-soft); max-width: 68ch; }
 
-/* Footer */
 footer { background: var(--sand); padding: 36px 0; font-size: .9rem; color: var(--ink-soft); }
 .foot { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
 
-/* Mobile */
-@media (max-width: 860px) {
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 960px) {
   .burger { display: block; }
   .nav-links {
     position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
@@ -214,8 +243,9 @@ footer { background: var(--sand); padding: 36px 0; font-size: .9rem; color: var(
   .nav-links.open { display: flex; }
   .nav-links a:not(.btn) { display: block; padding: 13px 4px; border-bottom: 1px solid var(--line); }
   .nav-links .btn { margin-top: 14px; padding: 13px 20px; }
-  .hero-grid, .booking-grid { grid-template-columns: 1fr; }
-  .hero-art { min-height: 0; margin-top: 8px; }
+  .hero-grid, .booking-grid, .loc-grid { grid-template-columns: 1fr; }
+  .hero-photo { margin: 12px 6px 18px; }
+  .map { height: 300px; }
 }
 @media (max-width: 520px) {
   form { grid-template-columns: 1fr; }
@@ -227,18 +257,24 @@ footer { background: var(--sand); padding: 36px 0; font-size: .9rem; color: var(
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="Sunny Hostel — на главную">
+    <a class="logo" href="#top" aria-label="Sunny Hostel">
       <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="24" fill="#FFB627"/><g stroke="#F28C0F" stroke-width="7" stroke-linecap="round"><path d="M50 8v10M50 82v10M8 50h10M82 50h10M20 20l7 7M73 73l7 7M20 80l7-7M73 27l7-7"/></g></svg>
       Sunny Hostel
     </a>
-    <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-    <ul class="nav-links" id="menu">
-      <li><a href="#about">О хостеле</a></li>
-      <li><a href="#rooms">Комнаты</a></li>
-      <li><a href="#amenities">Удобства</a></li>
-      <li><a href="#faq">Вопросы</a></li>
-      <li><a class="btn btn-primary" href="#booking">Забронировать</a></li>
-    </ul>
+    <div class="nav-right">
+      <ul class="nav-links" id="menu">
+        <li><a href="#rooms" data-en="Rooms">Номера</a></li>
+        <li><a href="#amenities" data-en="Amenities">Удобства</a></li>
+        <li><a href="#services" data-en="Services">Услуги</a></li>
+        <li><a href="#location" data-en="Location">Как добраться</a></li>
+        <li><a class="btn btn-primary" href="#booking" data-en="Book now">Забронировать</a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Language / Язык">
+        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
@@ -247,83 +283,23 @@ footer { background: var(--sand); padding: 36px 0; font-size: .9rem; color: var(
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">Хостел для путешественников</span>
-        <h1>Место, где всегда <em>солнечно</em></h1>
-        <p class="lead">Sunny Hostel — светлые комнаты, удобные кровати и атмосфера, в которой легко знакомиться. Приезжайте на ночь, оставайтесь на неделю.</p>
+        <span class="eyebrow" data-en="Hostel in Osh, Kyrgyzstan">Хостел в Оше, Кыргызстан</span>
+        <h1 data-en="Your <em>sunny</em> home in Osh">Ваш <em>солнечный</em> дом в Оше</h1>
+        <p class="lead" data-en="Sunny Hostel offers private rooms and dorm beds for travellers, plus airport transfers, tours and mountain gear rental — everything you need before heading into the mountains.">Sunny Hostel — отдельные номера и места в общих комнатах для путешественников. А ещё трансфер из аэропорта, туры и аренда горного снаряжения — всё, что нужно перед выходом в горы.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#booking">Забронировать место</a>
-          <a class="btn btn-ghost" href="#rooms">Смотреть комнаты</a>
+          <a class="btn btn-primary" href="#booking" data-en="Book a room">Забронировать</a>
+          <a class="btn btn-ghost" href="#rooms" data-en="Rooms &amp; prices">Номера и цены</a>
         </div>
         <ul class="hero-tags">
-          <li>Быстрый Wi‑Fi</li>
-          <li>Общая кухня</li>
-          <li>Заселение 24/7</li>
-          <li>Личные шкафчики</li>
+          <li data-en="Free Wi‑Fi">Бесплатный Wi‑Fi</li>
+          <li data-en="Free parking">Бесплатная парковка</li>
+          <li data-en="Airport transfer">Трансфер из аэропорта</li>
+          <li data-en="Tours &amp; gear rental">Туры и снаряжение</li>
         </ul>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 600 440">
-          <g class="sun-rays" stroke="#FFF3C4" stroke-width="10" stroke-linecap="round" opacity=".9">
-            <path d="M300 30v40M300 310v40M140 190h40M420 190h40M187 77l28 28M385 275l28 28M187 303l28-28M385 105l28-28"/>
-          </g>
-          <circle cx="300" cy="190" r="92" fill="#FFB627"/>
-          <circle cx="300" cy="190" r="70" fill="#FFC94D"/>
-          <path d="M0 360c80-50 150-50 230-10s150 40 220 0 110-30 150-10v100H0z" fill="#F9D78F"/>
-          <!-- дом -->
-          <g>
-            <path d="M170 262l130-88 130 88z" fill="#FF6B4A"/>
-            <rect x="190" y="262" width="220" height="150" rx="6" fill="#FFFDF7"/>
-            <rect x="278" y="330" width="44" height="82" rx="22 22 0 0" fill="#2A1D0E"/>
-            <circle cx="312" cy="374" r="3" fill="#FFB627"/>
-            <g fill="#FFD071" stroke="#2A1D0E" stroke-width="4">
-              <rect x="214" y="290" width="44" height="44" rx="6"/>
-              <rect x="342" y="290" width="44" height="44" rx="6"/>
-              <rect x="214" y="352" width="44" height="40" rx="6"/>
-              <rect x="342" y="352" width="44" height="40" rx="6"/>
-            </g>
-            <circle cx="300" cy="232" r="13" fill="#FFFDF7"/>
-          </g>
-          <!-- пальмы / кусты -->
-          <g fill="#3F8F5F">
-            <ellipse cx="120" cy="404" rx="56" ry="30"/>
-            <ellipse cx="490" cy="408" rx="64" ry="30"/>
-            <ellipse cx="545" cy="414" rx="40" ry="22" fill="#57A873"/>
-            <ellipse cx="70" cy="414" rx="40" ry="22" fill="#57A873"/>
-          </g>
-          <path d="M0 412h600v28H0z" fill="#FFF8EA"/>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Почему Sunny</span>
-        <h2>Как дома, только веселее</h2>
-        <p class="lead">Мы сделали хостел, в котором сами хотели бы остановиться: чисто, спокойно ночью и душевно днём.</p>
-      </div>
-      <div class="grid features">
-        <article class="card">
-          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 18h18M3 18v2M21 18v2M7 9V6h10v3"/></svg></div>
-          <h3>Удобные кровати</h3>
-          <p>Ортопедические матрасы, шторки, розетка и лампа у каждого места.</p>
-        </article>
-        <article class="card">
-          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></div>
-          <h3>Чистота каждый день</h3>
-          <p>Ежедневная уборка, свежее бельё и полотенца к заселению.</p>
-        </article>
-        <article class="card">
-          <div class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-          <h3>Безопасность</h3>
-          <p>Личные шкафчики с замком, электронные ключи и администратор на месте.</p>
-        </article>
-        <article class="card">
-          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M14 20a4 4 0 0 1 7.5-2"/></svg></div>
-          <h3>Тёплая компания</h3>
-          <p>Общая гостиная, настольные игры и люди со всего мира за одним столом.</p>
-        </article>
+      <div class="hero-photo">
+        <img src="img/room-triple.jpg" width="1280" height="853" alt="Светлый номер в Sunny Hostel" data-en-alt="A bright room at Sunny Hostel">
+        <div class="hero-price"><span data-en="from 800 KGS">от 800 сом</span><small data-en="per bed / night">за место / ночь</small></div>
       </div>
     </div>
   </section>
@@ -331,78 +307,72 @@ footer { background: var(--sand); padding: 36px 0; font-size: .9rem; color: var(
   <section id="rooms">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Комнаты</span>
-        <h2>Выберите свой формат</h2>
-        <p class="lead">От бюджетного места в общей комнате до отдельного номера для двоих.</p>
+        <span class="eyebrow" data-en="Rooms">Номерной фонд</span>
+        <h2 data-en="Rooms and prices">Номера и цены</h2>
+        <p class="lead" data-en="Private rooms for two or three, and beds in separate male and female dorms. Prices are per night, in Kyrgyz soms.">Отдельные номера на двоих и троих и места в общих номерах — отдельно для мужчин и для женщин. Цены за ночь, в сомах.</p>
       </div>
       <div class="grid rooms">
 
         <article class="card room">
-          <div class="room-art" style="background:#FFE3A3">
-            <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <g fill="#F28C0F"><rect x="60" y="30" width="10" height="130"/><rect x="190" y="30" width="10" height="130"/><rect x="210" y="30" width="10" height="130"/><rect x="340" y="30" width="10" height="130"/></g>
-              <g fill="#fff"><rect x="70" y="50" width="120" height="26" rx="6"/><rect x="70" y="112" width="120" height="26" rx="6"/><rect x="220" y="50" width="120" height="26" rx="6"/><rect x="220" y="112" width="120" height="26" rx="6"/></g>
-              <g fill="#FF6B4A"><rect x="70" y="50" width="34" height="26" rx="6"/><rect x="70" y="112" width="34" height="26" rx="6"/><rect x="220" y="50" width="34" height="26" rx="6"/><rect x="220" y="112" width="34" height="26" rx="6"/></g>
-            </svg>
-          </div>
+          <img src="img/room-twin-ensuite.jpg" width="1280" height="853" loading="lazy" alt="Двухместный номер с санузлом" data-en-alt="Twin room with private bathroom">
           <div class="room-body">
-            <h3>Общая комната</h3>
+            <h3 data-en="Twin room with private bathroom">Двухместный номер с санузлом</h3>
             <ul>
-              <li>6–8 мест, двухъярусные кровати</li>
-              <li>Шторка, розетка и лампа</li>
-              <li>Личный шкафчик с замком</li>
+              <li data-en="For two guests">Для двух гостей</li>
+              <li data-en="Two single beds">Две отдельные кровати</li>
+              <li data-en="Private bathroom in the room">Собственный санузел в номере</li>
             </ul>
             <div class="room-foot">
-              <div class="price">Цена по запросу<small>за место / ночь</small></div>
-              <a class="btn btn-sun" href="#booking" data-room="Общая комната">Выбрать</a>
+              <div class="price"><span data-en="2500 KGS">2500 сом</span><small data-en="per room / night">за номер / ночь</small></div>
+              <a class="btn btn-sun" href="#booking" data-room="twin-ensuite" data-en="Choose">Выбрать</a>
             </div>
           </div>
         </article>
 
         <article class="card room">
-          <div class="room-art" style="background:#FFD0C2">
-            <span class="badge">Только для девушек</span>
-            <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <g fill="#C94A2E"><rect x="120" y="30" width="10" height="130"/><rect x="270" y="30" width="10" height="130"/></g>
-              <g fill="#fff"><rect x="130" y="50" width="140" height="26" rx="6"/><rect x="130" y="112" width="140" height="26" rx="6"/></g>
-              <g fill="#FFB627"><rect x="130" y="50" width="38" height="26" rx="6"/><rect x="130" y="112" width="38" height="26" rx="6"/></g>
-              <circle cx="330" cy="60" r="20" fill="#fff" opacity=".7"/>
-            </svg>
-          </div>
+          <img src="img/room-budget-twin.jpg" width="1280" height="960" loading="lazy" alt="Бюджетный двухместный номер" data-en-alt="Budget twin room">
           <div class="room-body">
-            <h3>Женская комната</h3>
+            <h3 data-en="Budget twin room">Бюджетный двухместный номер</h3>
             <ul>
-              <li>4–6 мест, спокойная атмосфера</li>
-              <li>Зеркало и фен в комнате</li>
-              <li>Личный шкафчик с замком</li>
+              <li data-en="For two guests">Для двух гостей</li>
+              <li data-en="Two single beds and a table">Две отдельные кровати, стол</li>
+              <li data-en="Shared bathroom">Общий санузел</li>
             </ul>
             <div class="room-foot">
-              <div class="price">Цена по запросу<small>за место / ночь</small></div>
-              <a class="btn btn-sun" href="#booking" data-room="Женская комната">Выбрать</a>
+              <div class="price"><span data-en="2000 KGS">2000 сом</span><small data-en="per room / night">за номер / ночь</small></div>
+              <a class="btn btn-sun" href="#booking" data-room="twin-budget" data-en="Choose">Выбрать</a>
             </div>
           </div>
         </article>
 
         <article class="card room">
-          <div class="room-art" style="background:#CFE8D6">
-            <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <rect x="90" y="60" width="220" height="24" rx="8" fill="#3F8F5F"/>
-              <rect x="90" y="82" width="220" height="50" rx="8" fill="#fff"/>
-              <rect x="104" y="72" width="80" height="26" rx="10" fill="#FFB627"/>
-              <rect x="216" y="72" width="80" height="26" rx="10" fill="#FFB627"/>
-              <g fill="#3F8F5F"><rect x="96" y="132" width="10" height="20"/><rect x="294" y="132" width="10" height="20"/></g>
-            </svg>
-          </div>
+          <img src="img/room-triple.jpg" width="1280" height="853" loading="lazy" alt="Трёхместный номер" data-en-alt="Triple room">
           <div class="room-body">
-            <h3>Отдельный номер</h3>
+            <h3 data-en="Triple room">Трёхместный номер</h3>
             <ul>
-              <li>Для одного или двоих</li>
-              <li>Двуспальная или две кровати</li>
-              <li>Тишина и личное пространство</li>
+              <li data-en="For three guests">Для трёх гостей</li>
+              <li data-en="Three single beds">Три отдельные кровати</li>
+              <li data-en="Shared bathroom">Общий санузел</li>
             </ul>
             <div class="room-foot">
-              <div class="price">Цена по запросу<small>за номер / ночь</small></div>
-              <a class="btn btn-sun" href="#booking" data-room="Отдельный номер">Выбрать</a>
+              <div class="price"><span data-en="2500 KGS">2500 сом</span><small data-en="per room / night">за номер / ночь</small></div>
+              <a class="btn btn-sun" href="#booking" data-room="triple" data-en="Choose">Выбрать</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card room">
+          <img src="img/room-dorm.jpg" width="1280" height="960" loading="lazy" alt="Общий номер с двухъярусными кроватями" data-en-alt="Dorm room with bunk beds">
+          <div class="room-body">
+            <h3 data-en="Bed in a dorm">Койко-место в общем номере</h3>
+            <ul>
+              <li data-en="Separate male and female dorms">Отдельные номера для мужчин и для женщин</li>
+              <li data-en="Bunk beds">Двухъярусные кровати</li>
+              <li data-en="Shared bathroom">Общий санузел</li>
+            </ul>
+            <div class="room-foot">
+              <div class="price"><span data-en="800 KGS">800 сом</span><small data-en="per bed / night">за место / ночь</small></div>
+              <a class="btn btn-sun" href="#booking" data-room="dorm-male" data-en="Choose">Выбрать</a>
             </div>
           </div>
         </article>
@@ -414,99 +384,153 @@ footer { background: var(--sand); padding: 36px 0; font-size: .9rem; color: var(
   <section id="amenities">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Удобства</span>
-        <h2>Всё включено в стоимость</h2>
+        <span class="eyebrow" data-en="Amenities">Удобства</span>
+        <h2 data-en="Included in the price">Включено в стоимость</h2>
       </div>
       <ul class="amenities">
-        <li>Быстрый Wi‑Fi</li>
-        <li>Оборудованная кухня</li>
-        <li>Чай и кофе</li>
-        <li>Горячий душ</li>
-        <li>Постельное бельё</li>
-        <li>Стиральная машина</li>
-        <li>Гостиная и зона отдыха</li>
-        <li>Рабочие места</li>
-        <li>Камера хранения</li>
-        <li>Кондиционер и отопление</li>
-        <li>Фен и утюг</li>
-        <li>Советы по городу</li>
+        <li data-en="Free Wi‑Fi">Бесплатный Wi‑Fi</li>
+        <li data-en="Free parking">Бесплатная парковка</li>
+        <li data-en="Shared kitchen">Общая кухня</li>
+        <li data-en="Bed linen">Постельное бельё</li>
+        <li data-en="Air conditioning">Кондиционер</li>
+        <li data-en="Garden with cherry trees">Сад с вишнёвыми деревьями</li>
+        <li data-en="24-hour reception">Круглосуточная стойка</li>
+        <li data-en="Local travel advice">Советы по маршрутам</li>
       </ul>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-en="Extra services">Платные услуги</span>
+        <h2 data-en="We help with the trip, too">Поможем и с поездкой</h2>
+        <p class="lead" data-en="Osh is the gateway to the Pamir Highway, Lenin Peak and the Alay mountains. We'll get you there.">Ош — ворота на Памирский тракт, пик Ленина и в Алайские горы. Поможем добраться и собраться.</p>
+      </div>
+      <div class="grid services">
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-5l2.5-5h11L20 12v5M3 12h17"/></svg></div>
+          <h3 data-en="Airport transfer">Трансфер аэропорт — хостел</h3>
+          <p data-en="We'll meet you at Osh airport or take you to your flight.">Встретим в аэропорту Оша или отвезём к рейсу.</p>
+          <span class="tag" data-en="1000 KGS one way">1000 сом в одну сторону</span>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 20l6-11 4 6 2-3 6 8zM16 6a2 2 0 1 0 0-.01"/></svg></div>
+          <h3 data-en="Tours">Туры</h3>
+          <p data-en="Private tours tailored to your route, and city tours of Osh.">Индивидуальные туры под ваш маршрут и экскурсии по городу Ош.</p>
+          <span class="tag" data-en="Price on request">Цена по запросу</span>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 4L3 20h18zM12 4v16M9 20l3-6 3 6"/></svg></div>
+          <h3 data-en="Mountain gear rental">Аренда горного снаряжения</h3>
+          <p data-en="Sleeping bags, tents and other equipment for trekking and climbing.">Спальные мешки, палатки и другая экипировка для походов и восхождений.</p>
+          <span class="tag" data-en="Price on request">Цена по запросу</span>
+        </article>
+      </div>
     </div>
   </section>
 
   <section id="booking">
     <div class="wrap booking-grid">
       <div>
-        <span class="eyebrow">Бронирование</span>
-        <h2>Оставьте заявку — ответим быстро</h2>
-        <p class="lead">Заполните форму, и заявка откроется в WhatsApp. Мы подтвердим наличие мест и цену.</p>
+        <span class="eyebrow" data-en="Booking">Бронирование</span>
+        <h2 data-en="Send a request — we'll reply quickly">Оставьте заявку — ответим быстро</h2>
+        <p class="lead" data-en="Fill in the form and your request will open in WhatsApp. You can also call or email us.">Заполните форму, и заявка откроется в WhatsApp. Можно также позвонить или написать на почту.</p>
         <ul class="contact-list">
-          <li><span>Телефон</span><a data-c="phone" href="#"></a></li>
-          <li><span>Почта</span><a data-c="email" href="#"></a></li>
-          <li><span>Адрес</span><b data-c="address"></b></li>
-          <li><span>Заселение / выезд</span><b>с 14:00 / до 12:00</b></li>
+          <li><span data-en="Phone / WhatsApp">Телефон / WhatsApp</span><a href="tel:+996509171170">+996 509 171 170</a></li>
+          <li><span data-en="Email">Почта</span><a href="mailto:sunnyhostel.osh@gmail.com">sunnyhostel.osh@gmail.com</a></li>
+          <li><span data-en="Address">Адрес</span><b data-en="48 Chkalov St., Osh, Kyrgyzstan">ул. Чкалова 48, г. Ош, Кыргызстан</b></li>
+          <li><span data-en="Check-in / check-out">Заселение / выезд</span><b data-en="from 14:00 / until 12:00">с 14:00 / до 12:00</b></li>
         </ul>
       </div>
 
       <form id="bookingForm" novalidate>
         <div class="field full">
-          <label for="name">Ваше имя</label>
-          <input id="name" name="name" autocomplete="name" required placeholder="Как к вам обращаться">
+          <label for="name" data-en="Your name">Ваше имя</label>
+          <input id="name" name="name" autocomplete="name" required>
         </div>
         <div class="field">
-          <label for="checkin">Заезд</label>
+          <label for="checkin" data-en="Check-in">Заезд</label>
           <input id="checkin" name="checkin" type="date" required>
         </div>
         <div class="field">
-          <label for="checkout">Выезд</label>
+          <label for="checkout" data-en="Check-out">Выезд</label>
           <input id="checkout" name="checkout" type="date" required>
         </div>
-        <div class="field">
-          <label for="room">Комната</label>
+        <div class="field full">
+          <label for="room" data-en="Room">Номер</label>
           <select id="room" name="room">
-            <option>Общая комната</option>
-            <option>Женская комната</option>
-            <option>Отдельный номер</option>
+            <option value="twin-ensuite" data-en="Twin room with private bathroom — 2500 KGS">Двухместный с санузлом — 2500 сом</option>
+            <option value="twin-budget" data-en="Budget twin room — 2000 KGS">Бюджетный двухместный — 2000 сом</option>
+            <option value="triple" data-en="Triple room — 2500 KGS">Трёхместный — 2500 сом</option>
+            <option value="dorm-male" data-en="Bed in male dorm — 800 KGS">Койко-место, мужской номер — 800 сом</option>
+            <option value="dorm-female" data-en="Bed in female dorm — 800 KGS">Койко-место, женский номер — 800 сом</option>
           </select>
         </div>
         <div class="field">
-          <label for="guests">Гостей</label>
+          <label for="guests" data-en="Guests">Гостей</label>
           <select id="guests" name="guests">
             <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
           </select>
         </div>
+        <div class="field">
+          <label for="extra" data-en="Extras">Дополнительно</label>
+          <select id="extra" name="extra">
+            <option value="" data-en="Nothing">Ничего</option>
+            <option value="transfer" data-en="Airport transfer">Трансфер из аэропорта</option>
+            <option value="tour" data-en="Tour">Тур</option>
+            <option value="gear" data-en="Gear rental">Аренда снаряжения</option>
+          </select>
+        </div>
         <p class="form-msg" id="formMsg" role="alert"></p>
-        <button class="btn btn-primary" type="submit">Отправить заявку в WhatsApp</button>
-        <p class="form-note">Без предоплаты. Отмена бесплатна.</p>
+        <button class="btn btn-primary" type="submit" data-en="Send request via WhatsApp">Отправить заявку в WhatsApp</button>
+        <p class="form-note" data-en="We'll confirm availability and the final price in reply.">В ответ подтвердим наличие мест и итоговую стоимость.</p>
       </form>
+    </div>
+  </section>
+
+  <section id="location">
+    <div class="wrap loc-grid">
+      <div>
+        <span class="eyebrow" data-en="Location">Как добраться</span>
+        <h2 data-en="We're in Osh, on Chkalov Street">Мы в Оше, на улице Чкалова</h2>
+        <address data-en="48 Chkalov St., Osh, Kyrgyzstan">ул. Чкалова 48, г. Ош, Кыргызстан</address>
+        <p class="lead" data-en="Arriving by plane? Book a transfer and we'll meet you at the airport — 1000 KGS one way.">Прилетаете самолётом? Закажите трансфер — встретим в аэропорту, 1000 сом в одну сторону.</p>
+        <div class="loc-links">
+          <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sunny+Hostel+%D0%A7%D0%BA%D0%B0%D0%BB%D0%BE%D0%B2%D0%B0+48+%D0%9E%D1%88">Google Maps</a>
+          <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://2gis.kg/osh/search/Sunny%20Hostel%20%D0%A7%D0%BA%D0%B0%D0%BB%D0%BE%D0%B2%D0%B0%2048">2GIS</a>
+        </div>
+      </div>
+      <iframe class="map" title="Sunny Hostel — карта / map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=%D1%83%D0%BB.+%D0%A7%D0%BA%D0%B0%D0%BB%D0%BE%D0%B2%D0%B0+48,+%D0%9E%D1%88,+%D0%9A%D1%8B%D1%80%D0%B3%D1%8B%D0%B7%D1%81%D1%82%D0%B0%D0%BD&z=15&output=embed"></iframe>
     </div>
   </section>
 
   <section id="faq">
     <div class="wrap faq">
       <div class="section-head">
-        <span class="eyebrow">Вопросы</span>
-        <h2>Частые вопросы</h2>
+        <span class="eyebrow" data-en="FAQ">Вопросы</span>
+        <h2 data-en="Frequently asked questions">Частые вопросы</h2>
       </div>
       <details open>
-        <summary>Во сколько заселение и выезд?</summary>
-        <p>Заселение с 14:00, выезд до 12:00. Если приезжаете раньше или уезжаете позже — оставьте багаж в камере хранения.</p>
+        <summary data-en="What are the check-in and check-out times?">Во сколько заселение и выезд?</summary>
+        <p data-en="Check-in is from 14:00, check-out is until 12:00.">Заселение с 14:00, выезд до 12:00.</p>
       </details>
       <details>
-        <summary>Можно ли приехать ночью?</summary>
-        <p>Да, администратор на месте круглосуточно. Просто предупредите нас о времени прибытия.</p>
+        <summary data-en="Can I arrive at night?">Можно ли приехать ночью?</summary>
+        <p data-en="Yes. Please let us know your arrival time in advance — and if you're flying in, we can arrange an airport transfer.">Да. Пожалуйста, заранее сообщите время прибытия — а если прилетаете самолётом, можем организовать трансфер из аэропорта.</p>
       </details>
       <details>
-        <summary>Что нужно взять с собой?</summary>
-        <p>Только документ, удостоверяющий личность. Постельное бельё и полотенце мы выдаём при заселении.</p>
+        <summary data-en="How do I pay?">Как оплатить проживание?</summary>
+        <p data-en="Payment is made at check-in, in cash in Kyrgyz soms.">Оплата при заселении, наличными в сомах.</p>
       </details>
       <details>
-        <summary>Есть ли тихие часы?</summary>
-        <p>Да, с 23:00 до 7:00 в комнатах тишина. Общаться в это время можно в гостиной.</p>
+        <summary data-en="Do you have separate dorms for women?">Есть ли отдельные номера для женщин?</summary>
+        <p data-en="Yes, we have separate male and female dorms. A bed costs 800 KGS per night.">Да, общие номера у нас раздельные — мужские и женские. Место стоит 800 сом за ночь.</p>
       </details>
       <details>
-        <summary>Как оплатить проживание?</summary>
-        <p>Оплата при заселении — наличными или картой. Предоплата для бронирования не требуется.</p>
+        <summary data-en="Can I rent gear for the mountains?">Можно ли взять снаряжение для гор?</summary>
+        <p data-en="Yes, we rent out sleeping bags, tents and other mountain gear. Tell us what you need and we'll confirm availability and the price.">Да, мы сдаём в аренду спальные мешки, палатки и другую горную экипировку. Напишите, что вам нужно, — подтвердим наличие и цену.</p>
       </details>
     </div>
   </section>
@@ -516,45 +540,70 @@ footer { background: var(--sand); padding: 36px 0; font-size: .9rem; color: var(
 <footer>
   <div class="wrap foot">
     <span>© <span id="year"></span> Sunny Hostel</span>
-    <span data-c="address"></span>
-    <a href="#top">Наверх ↑</a>
+    <span data-en="48 Chkalov St., Osh, Kyrgyzstan">ул. Чкалова 48, г. Ош, Кыргызстан</span>
+    <a href="tel:+996509171170">+996 509 171 170</a>
   </div>
 </footer>
 
 <script>
-// ───── Контакты: замените на настоящие ─────
-const CONFIG = {
-  phone: '+000 000 000 000',          // отображаемый номер
-  whatsapp: '000000000000',           // номер для WhatsApp, только цифры с кодом страны
-  email: 'hello@example.com',
-  address: 'Адрес хостела — укажите здесь'
-};
-
-document.querySelectorAll('[data-c]').forEach(el => {
-  const k = el.dataset.c;
-  el.textContent = CONFIG[k];
-  if (k === 'phone') el.href = 'tel:' + CONFIG.phone.replace(/[^\d+]/g, '');
-  if (k === 'email') el.href = 'mailto:' + CONFIG.email;
-});
+const WHATSAPP = '996509171170';
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Мобильное меню
+// ───── Язык / Language ─────
+const T = {
+  ru: {
+    title: 'Sunny Hostel Osh — хостел в Оше, Кыргызстан',
+    namePh: 'Как к вам обращаться',
+    errName: 'Укажите, пожалуйста, имя.',
+    errDates: 'Выберите даты заезда и выезда.',
+    errOrder: 'Дата выезда должна быть позже даты заезда.',
+    msg: ['Здравствуйте! Хочу забронировать в Sunny Hostel.', 'Имя', 'Заезд', 'Выезд', 'Номер', 'Гостей', 'Дополнительно']
+  },
+  en: {
+    title: 'Sunny Hostel Osh — hostel in Osh, Kyrgyzstan',
+    namePh: 'What should we call you?',
+    errName: 'Please enter your name.',
+    errDates: 'Please choose check-in and check-out dates.',
+    errOrder: 'Check-out must be after check-in.',
+    msg: ['Hello! I would like to book at Sunny Hostel.', 'Name', 'Check-in', 'Check-out', 'Room', 'Guests', 'Extras']
+  }
+};
+let lang = 'ru';
+const nodes = document.querySelectorAll('[data-en]');
+nodes.forEach(el => { el.dataset.ru = el.innerHTML; });
+document.querySelectorAll('[data-en-alt]').forEach(el => { el.dataset.ruAlt = el.alt; });
+
+function setLang(l) {
+  lang = l === 'en' ? 'en' : 'ru';
+  nodes.forEach(el => { el.innerHTML = el.dataset[lang]; });
+  document.querySelectorAll('[data-en-alt]').forEach(el => { el.alt = lang === 'en' ? el.dataset.enAlt : el.dataset.ruAlt; });
+  document.documentElement.lang = lang;
+  document.title = T[lang].title;
+  document.getElementById('name').placeholder = T[lang].namePh;
+  document.getElementById('formMsg').textContent = '';
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  try { localStorage.setItem('lang', lang); } catch (e) {}
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+let saved = null;
+try { saved = localStorage.getItem('lang'); } catch (e) {}
+const urlLang = new URLSearchParams(location.search).get('lang');
+setLang(urlLang || saved || (/^(ru|ky|kk|uz|uk|be|tg)/i.test(navigator.language || '') ? 'ru' : 'en'));
+
+// ───── Меню ─────
 const burger = document.querySelector('.burger');
 const menu = document.getElementById('menu');
 burger.addEventListener('click', () => {
-  const open = menu.classList.toggle('open');
-  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-expanded', menu.classList.toggle('open'));
 });
 menu.addEventListener('click', e => {
   if (e.target.closest('a')) { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); }
 });
 
-// Выбор комнаты из карточки
+// ───── Форма ─────
 document.querySelectorAll('[data-room]').forEach(a =>
   a.addEventListener('click', () => { document.getElementById('room').value = a.dataset.room; })
 );
-
-// Даты: не раньше сегодняшнего дня, выезд позже заезда
 const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const checkin = document.getElementById('checkin');
 const checkout = document.getElementById('checkout');
@@ -566,21 +615,21 @@ checkin.addEventListener('change', () => {
   checkout.min = next.toISOString().slice(0, 10);
   if (!checkout.value || checkout.value <= checkin.value) checkout.value = checkout.min;
 });
-
-// Отправка заявки в WhatsApp
 const fmt = v => v.split('-').reverse().join('.');
+const label = sel => sel.options[sel.selectedIndex].textContent;
 document.getElementById('bookingForm').addEventListener('submit', e => {
   e.preventDefault();
-  const f = e.target, msg = document.getElementById('formMsg');
+  const f = e.target, t = T[lang], msg = document.getElementById('formMsg');
   const name = f.name.value.trim();
-  if (!name) { msg.textContent = 'Укажите, пожалуйста, имя.'; f.name.focus(); return; }
-  if (!checkin.value || !checkout.value) { msg.textContent = 'Выберите даты заезда и выезда.'; return; }
-  if (checkout.value <= checkin.value) { msg.textContent = 'Дата выезда должна быть позже даты заезда.'; return; }
+  if (!name) { msg.textContent = t.errName; f.name.focus(); return; }
+  if (!checkin.value || !checkout.value) { msg.textContent = t.errDates; return; }
+  if (checkout.value <= checkin.value) { msg.textContent = t.errOrder; return; }
   msg.textContent = '';
-  const text = `Здравствуйте! Хочу забронировать место в Sunny Hostel.\n` +
-    `Имя: ${name}\nЗаезд: ${fmt(checkin.value)}\nВыезд: ${fmt(checkout.value)}\n` +
-    `Комната: ${f.room.value}\nГостей: ${f.guests.value}`;
-  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  const m = t.msg;
+  let text = `${m[0]}\n${m[1]}: ${name}\n${m[2]}: ${fmt(checkin.value)}\n${m[3]}: ${fmt(checkout.value)}\n` +
+    `${m[4]}: ${label(f.room)}\n${m[5]}: ${f.guests.value}`;
+  if (f.extra.value) text += `\n${m[6]}: ${label(f.extra)}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
 });
 </script>
 </body>
