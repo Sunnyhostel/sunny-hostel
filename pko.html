@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Приходный кассовый ордер</title>
+<style>
+  :root { --ink:#000; --line:#000; --muted:#555; --hl:#fffbe6; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#e9e9e9; font-family:"Times New Roman", Times, serif; color:var(--ink); }
+  .toolbar { max-width:297mm; margin:12px auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-family:Arial, sans-serif; font-size:14px; padding:0 8px; }
+  .toolbar button { padding:8px 14px; font-size:14px; cursor:pointer; border:1px solid #888; background:#fff; border-radius:4px; }
+  .toolbar button.primary { background:#1f6feb; color:#fff; border-color:#1f6feb; }
+  .toolbar .hint { color:#444; }
+  .sheet { width:297mm; min-height:210mm; margin:0 auto 24px; background:#fff; padding:10mm 10mm; display:flex; gap:0; box-shadow:0 2px 10px rgba(0,0,0,.15); overflow-x:auto; }
+  .order { flex: 0 0 66%; padding-right:6mm; font-size:12px; }
+  .cut { flex:0 0 0; border-left:1px dashed #000; position:relative; }
+  .cut span { position:absolute; top:50%; left:-4mm; transform:translateY(-50%) rotate(-90deg); white-space:nowrap; font-size:9px; background:#fff; padding:0 3px; transform-origin:center; }
+  .receipt { flex:1; padding-left:6mm; font-size:12px; }
+  .form-meta { text-align:right; font-size:9px; line-height:1.25; }
+  h1 { font-size:15px; text-align:center; margin:4px 0 6px; letter-spacing:.5px; }
+  h2 { font-size:14px; text-align:center; margin:6px 0 4px; }
+  table { border-collapse:collapse; width:100%; }
+  .grid td, .grid th { border:1px solid var(--line); padding:2px 4px; text-align:center; vertical-align:middle; }
+  .grid th { font-weight:normal; font-size:10px; }
+  .row { display:flex; align-items:flex-end; gap:6px; margin:6px 0; }
+  .row label { white-space:nowrap; }
+  .sub { font-size:8.5px; color:var(--muted); text-align:center; margin-top:1px; }
+  input, textarea { font:inherit; color:inherit; border:none; border-bottom:1px solid var(--line); background:var(--hl); padding:1px 3px; width:100%; outline:none; }
+  textarea { resize:none; overflow:hidden; min-height:1.5em; line-height:1.35; }
+  .grid input { border:none; text-align:center; background:var(--hl); }
+  input:focus, textarea:focus { background:#fff3b0; }
+  .static { border-bottom:1px solid var(--line); padding:1px 3px; flex:1; min-height:1.4em; }
+  .words { border-bottom:1px solid var(--line); min-height:2.8em; padding:1px 3px; font-style:italic; }
+  .sign { display:flex; align-items:flex-end; gap:6px; margin-top:10px; }
+  .sign .line { flex:0 0 28mm; border-bottom:1px solid var(--line); height:1.3em; }
+  .sign .name { flex:1; }
+  .mp { text-align:left; margin-top:10px; font-weight:bold; }
+  .org-top { display:flex; gap:6px; align-items:flex-end; }
+  .codes { width:34mm; margin-left:auto; }
+  .codes td { border:1px solid var(--line); padding:2px 4px; font-size:10px; }
+  .codes td:first-child { border:none; text-align:right; }
+  @media print {
+    @page { size:A4 landscape; margin:0; }
+    body { background:#fff; }
+    .toolbar { display:none; }
+    .sheet { box-shadow:none; margin:0; overflow:visible; }
+    input, textarea, .grid input { background:transparent !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="primary" onclick="window.print()">Печать / Сохранить в PDF</button>
+  <button onclick="clearForm()">Очистить</button>
+  <span class="hint">Жёлтые поля заполняются. Сумма прописью и квитанция заполняются автоматически.</span>
+</div>
+
+<div class="sheet">
+  <!-- ======== ОРДЕР ======== -->
+  <div class="order">
+    <div class="form-meta">Унифицированная форма № КО-1</div>
+
+    <div class="org-top" style="margin-top:6px">
+      <div style="flex:1">
+        <input id="org" value="ИП Мамасалиев Темирлан Манапжанович (Sunny Guest House)">
+        <div class="sub">организация</div>
+        <input id="addr" value="Кыргызская Республика, г. Ош" style="margin-top:4px">
+        <div class="sub">адрес</div>
+      </div>
+      <table class="codes">
+        <tr><td></td><td style="text-align:center">Код</td></tr>
+        <tr><td>ИНН</td><td><input id="inn" placeholder="14 цифр" style="border:none;font-size:10px"></td></tr>
+      </table>
+    </div>
+
+    <table style="margin-top:8px"><tr>
+      <td style="width:55%"><h1>ПРИХОДНЫЙ КАССОВЫЙ ОРДЕР</h1></td>
+      <td>
+        <table class="grid">
+          <tr><th>Номер документа</th><th>Дата составления</th></tr>
+          <tr><td><input id="num" value="1"></td><td><input id="date" type="date"></td></tr>
+        </table>
+      </td>
+    </tr></table>
+
+    <table class="grid" style="margin-top:8px">
+      <tr>
+        <th rowspan="2">Дебет</th>
+        <th colspan="3">Кредит</th>
+        <th rowspan="2">Сумма, сом</th>
+        <th rowspan="2">Код целевого назначения</th>
+      </tr>
+      <tr>
+        <th>код структурного подразделения</th>
+        <th>корреспондирующий счёт, субсчёт</th>
+        <th>код аналитического учёта</th>
+      </tr>
+      <tr>
+        <td><input id="debit" value="1110"></td>
+        <td><input id="dept"></td>
+        <td><input id="credit" value="6010"></td>
+        <td><input id="analytic"></td>
+        <td><input id="sum" placeholder="0.00" inputmode="decimal"></td>
+        <td><input id="purposeCode"></td>
+      </tr>
+    </table>
+
+    <div class="row"><label>Принято от</label><div style="flex:1"><input id="from" placeholder="Ф.И.О. плательщика"></div></div>
+    <div class="row"><label>Основание:</label><div style="flex:1"><textarea id="basis" rows="1" placeholder="Например: оплата за проживание, комн. №__, с __ по __">Оплата за проживание</textarea></div></div>
+
+    <div style="margin-top:6px">Сумма</div>
+    <div class="words" id="wordsOrder"></div>
+    <div class="sub">прописью</div>
+
+    <div class="row"><label>В том числе</label><div style="flex:1"><input id="vat" value="без налога (НДС)"></div></div>
+    <div class="row"><label>Приложение</label><div style="flex:1"><input id="attach"></div></div>
+
+    <div class="sign">
+      <label>Главный бухгалтер</label><div class="line"></div>
+      <div class="name"><input id="accountant" value="Мамасалиев Т. М."><div class="sub">расшифровка подписи</div></div>
+    </div>
+    <div class="sign">
+      <label>Получил кассир</label><div class="line"></div>
+      <div class="name"><input id="cashier" value="Мамасалиев Т. М."><div class="sub">расшифровка подписи</div></div>
+    </div>
+  </div>
+
+  <div class="cut"><span>линия отреза</span></div>
+
+  <!-- ======== КВИТАНЦИЯ ======== -->
+  <div class="receipt">
+    <div class="static" id="r_org" style="border-bottom:1px solid #000"></div>
+    <div class="sub">организация</div>
+
+    <h2>КВИТАНЦИЯ</h2>
+    <div class="row"><label>к приходному кассовому ордеру №</label><div class="static" id="r_num"></div></div>
+    <div class="row"><label>от</label><div class="static" id="r_date"></div></div>
+    <div class="row"><label>Принято от</label><div class="static" id="r_from"></div></div>
+    <div class="row" style="align-items:flex-start"><label>Основание:</label><div class="static" id="r_basis"></div></div>
+
+    <div class="row"><label>Сумма</label><div class="static" id="r_sum"></div><label>сом</label></div>
+    <div class="words" id="wordsReceipt"></div>
+    <div class="sub">прописью</div>
+
+    <div class="row"><label>В том числе</label><div class="static" id="r_vat"></div></div>
+    <div class="row"><label>Дата</label><div class="static" id="r_date2"></div></div>
+
+    <div class="mp">М. П. (штампа)</div>
+
+    <div class="sign">
+      <label>Главный бухгалтер</label><div class="line" style="flex-basis:18mm"></div>
+      <div class="name static" id="r_acc"></div>
+    </div>
+    <div class="sign">
+      <label>Кассир</label><div class="line" style="flex-basis:18mm"></div>
+      <div class="name static" id="r_cash"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const ones = { m:['','один','два','три','четыре','пять','шесть','семь','восемь','девять'],
+               f:['','одна','две','три','четыре','пять','шесть','семь','восемь','девять'] };
+const teens = ['десять','одиннадцать','двенадцать','тринадцать','четырнадцать','пятнадцать','шестнадцать','семнадцать','восемнадцать','девятнадцать'];
+const tens = ['','','двадцать','тридцать','сорок','пятьдесят','шестьдесят','семьдесят','восемьдесят','девяносто'];
+const hundreds = ['','сто','двести','триста','четыреста','пятьсот','шестьсот','семьсот','восемьсот','девятьсот'];
+const scales = [ [null,null,null,'m'], ['тысяча','тысячи','тысяч','f'], ['миллион','миллиона','миллионов','m'], ['миллиард','миллиарда','миллиардов','m'] ];
+function plural(n, a, b, c){ n%=100; if(n>=11&&n<=19) return c; n%=10; return n===1?a:(n>=2&&n<=4?b:c); }
+function triad(n, g){
+  const out=[]; out.push(hundreds[Math.floor(n/100)]);
+  const t=n%100;
+  if(t>=10&&t<20) out.push(teens[t-10]); else { out.push(tens[Math.floor(t/10)]); out.push(ones[g][t%10]); }
+  return out.filter(Boolean).join(' ');
+}
+function numToWords(n){
+  if(n===0) return 'ноль';
+  const parts=[]; let i=0;
+  while(n>0){
+    const t=n%1000;
+    if(t){ const [a,b,c,g]=scales[i]; let w=triad(t,g); if(a) w+=' '+plural(t,a,b,c); parts.unshift(w); }
+    n=Math.floor(n/1000); i++;
+  }
+  return parts.join(' ');
+}
+function parseSum(s){
+  s=(s||'').replace(/\s/g,'').replace(',','.');
+  if(!/^\d+(\.\d{0,2})?$/.test(s)) return null;
+  const [som, tyi='0'] = s.split('.');
+  return { som: parseInt(som,10), tyi: parseInt((tyi+'00').slice(0,2),10) };
+}
+function sumWords(v){
+  const p=parseSum(v); if(!p) return '';
+  const w=numToWords(p.som);
+  return w.charAt(0).toUpperCase()+w.slice(1)+' сом '+String(p.tyi).padStart(2,'0')+' тыйын';
+}
+function fmtSum(v){
+  const p=parseSum(v); if(!p) return '';
+  return p.som.toLocaleString('ru-RU')+'.'+String(p.tyi).padStart(2,'0');
+}
+const months=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+function fmtDate(v){ if(!v) return ''; const [y,m,d]=v.split('-'); return `«${d}» ${months[+m-1]} ${y} г.`; }
+
+function autosize(t){ t.style.height='auto'; t.style.height=t.scrollHeight+'px'; }
+function sync(){
+  const w=sumWords($('sum').value);
+  $('wordsOrder').textContent=w; $('wordsReceipt').textContent=w;
+  $('r_org').textContent=$('org').value;
+  $('r_num').textContent=$('num').value;
+  $('r_date').textContent=fmtDate($('date').value);
+  $('r_date2').textContent=fmtDate($('date').value);
+  $('r_from').textContent=$('from').value;
+  $('r_basis').textContent=$('basis').value;
+  $('r_sum').textContent=fmtSum($('sum').value);
+  $('r_vat').textContent=$('vat').value;
+  $('r_acc').textContent=$('accountant').value;
+  $('r_cash').textContent=$('cashier').value;
+  autosize($('basis'));
+  try{ const d={}; document.querySelectorAll('input,textarea').forEach(e=>d[e.id]=e.value); localStorage.setItem('pko',JSON.stringify(d)); }catch(e){}
+}
+function clearForm(){
+  ['num','from','sum','attach','analytic','dept','purposeCode'].forEach(id=>$(id).value='');
+  $('basis').value='Оплата за проживание';
+  $('date').value=new Date().toISOString().slice(0,10);
+  sync();
+}
+try{ const d=JSON.parse(localStorage.getItem('pko')||'{}'); for(const k in d) if($(k)) $(k).value=d[k]; }catch(e){}
+if(!$('date').value) $('date').value=new Date().toISOString().slice(0,10);
+document.querySelectorAll('input,textarea').forEach(e=>e.addEventListener('input',sync));
+sync();
+</script>
+</body>
+</html>
