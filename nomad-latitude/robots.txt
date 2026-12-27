@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sunnyhostel.github.io/sunny-hostel/nomad-latitude/sitemap.xml
